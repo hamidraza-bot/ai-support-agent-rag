@@ -62,6 +62,10 @@ Full design rationale, latency budget and failure modes: [`docs/architecture.md`
 | `cost/` | Cost calculator: ≈ **$0.015/message, ~$0.06/conversation** LLM cost; platform comparison to 10,000 conversations/month. |
 | `sales/` | Client-delivery kit: pricing tiers, one-pager, demo script, proposal template, objection handling, onboarding checklist, outreach templates, launch post. |
 
+## Live demo
+
+**Try it live: https://ai-support-agent-mocha.vercel.app** — landing page with a working demo chat (cited answers, verified order lookup, injection blocking, human escalation). Source in `vercel-app/`; full AI answers activate with an `OPENAI_API_KEY` env var on Vercel.
+
 ## Quickstart
 
 1. **Database** — create a Supabase project (Postgres 15+, pgvector) and run `database/001` → `010` in order. Seed includes a demo tenant.
