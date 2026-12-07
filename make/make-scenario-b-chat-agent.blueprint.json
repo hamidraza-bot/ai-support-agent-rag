@@ -1,0 +1,670 @@
+{
+  "name": "AI Support Agent \u2014 B: Chat Agent (Make)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "gateway:CustomWebHook",
+      "version": 1,
+      "parameters": {
+        "hook": "REPLACE_WITH_HOOK_ID"
+      },
+      "mapper": {},
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        },
+        "restore": {
+          "expect": {}
+        }
+      }
+    },
+    {
+      "id": 2,
+      "module": "http:ActionSendData",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "url": "{{SUPABASE_URL}}/rest/v1/clients?id=eq.{{1.client_id}}&select=id,name,config",
+        "method": "get",
+        "headers": [
+          {
+            "name": "apikey",
+            "value": "{{SUPABASE_SERVICE_KEY}}"
+          },
+          {
+            "name": "Authorization",
+            "value": "Bearer {{SUPABASE_SERVICE_KEY}}"
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "parseResponse": true
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        },
+        "restore": {
+          "expect": {}
+        }
+      }
+    },
+    {
+      "id": 3,
+      "module": "http:ActionSendData",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "url": "https://api.openai.com/v1/chat/completions",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer {{OPENAI_API_KEY}}"
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "parseResponse": true,
+        "body": "{{CLASSIFIER_BODY}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        },
+        "restore": {
+          "expect": {}
+        }
+      },
+      "onerror": [
+        {
+          "flow": [
+            {
+              "id": 900,
+              "module": "slack:ActionPostMessage",
+              "version": 1,
+              "parameters": {},
+              "mapper": {
+                "channel": "#support-admin",
+                "text": "Support agent fallback triggered in Make scenario B. Check execution history."
+              },
+              "metadata": {
+                "designer": {
+                  "x": 0,
+                  "y": 0
+                },
+                "restore": {
+                  "expect": {}
+                }
+              }
+            },
+            {
+              "id": 901,
+              "module": "gateway:WebhookRespond",
+              "version": 1,
+              "parameters": {},
+              "mapper": {
+                "status": 200,
+                "body": "{\"reply\":\"Sorry, something went wrong on our side. A human teammate has been notified.\",\"decision\":\"fallback\"}"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 300,
+                  "y": 0
+                },
+                "restore": {
+                  "expect": {}
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "module": "json:ParseJSON",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "json": "{{3.data.choices[1].message.content}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 900,
+          "y": 0
+        },
+        "restore": {
+          "expect": {}
+        }
+      }
+    },
+    {
+      "id": 5,
+      "module": "http:ActionSendData",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "url": "https://api.openai.com/v1/embeddings",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer {{OPENAI_API_KEY}}"
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "parseResponse": true,
+        "body": "{\"model\":\"text-embedding-3-small\",\"input\":\"{{1.message}}\"}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 1200,
+          "y": 0
+        },
+        "restore": {
+          "expect": {}
+        }
+      },
+      "onerror": [
+        {
+          "flow": [
+            {
+              "id": 902,
+              "module": "slack:ActionPostMessage",
+              "version": 1,
+              "parameters": {},
+              "mapper": {
+                "channel": "#support-admin",
+                "text": "Support agent fallback triggered in Make scenario B. Check execution history."
+              },
+              "metadata": {
+                "designer": {
+                  "x": 0,
+                  "y": 0
+                },
+                "restore": {
+                  "expect": {}
+                }
+              }
+            },
+            {
+              "id": 903,
+              "module": "gateway:WebhookRespond",
+              "version": 1,
+              "parameters": {},
+              "mapper": {
+                "status": 200,
+                "body": "{\"reply\":\"Sorry, something went wrong on our side. A human teammate has been notified.\",\"decision\":\"fallback\"}"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 300,
+                  "y": 0
+                },
+                "restore": {
+                  "expect": {}
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "module": "http:ActionSendData",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "url": "{{SUPABASE_URL}}/rest/v1/rpc/hybrid_search",
+        "method": "post",
+        "headers": [
+          {
+            "name": "apikey",
+            "value": "{{SUPABASE_SERVICE_KEY}}"
+          },
+          {
+            "name": "Authorization",
+            "value": "Bearer {{SUPABASE_SERVICE_KEY}}"
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "parseResponse": true,
+        "body": "{\"p_client_id\":\"{{1.client_id}}\",\"p_query_embedding\":{{5.data.data[1].embedding}},\"p_query_text\":\"{{1.message}}\",\"p_match_count\":20,\"p_min_similarity\":0.3,\"p_language\":null,\"p_tags\":null}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 1500,
+          "y": 0
+        },
+        "restore": {
+          "expect": {}
+        }
+      },
+      "onerror": [
+        {
+          "flow": [
+            {
+              "id": 904,
+              "module": "slack:ActionPostMessage",
+              "version": 1,
+              "parameters": {},
+              "mapper": {
+                "channel": "#support-admin",
+                "text": "Support agent fallback triggered in Make scenario B. Check execution history."
+              },
+              "metadata": {
+                "designer": {
+                  "x": 0,
+                  "y": 0
+                },
+                "restore": {
+                  "expect": {}
+                }
+              }
+            },
+            {
+              "id": 905,
+              "module": "gateway:WebhookRespond",
+              "version": 1,
+              "parameters": {},
+              "mapper": {
+                "status": 200,
+                "body": "{\"reply\":\"Sorry, something went wrong on our side. A human teammate has been notified.\",\"decision\":\"fallback\"}"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 300,
+                  "y": 0
+                },
+                "restore": {
+                  "expect": {}
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "module": "http:ActionSendData",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "url": "https://api.openai.com/v1/chat/completions",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer {{OPENAI_API_KEY}}"
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "parseResponse": true,
+        "body": "{{AGENT_BODY}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 1800,
+          "y": 0
+        },
+        "restore": {
+          "expect": {}
+        }
+      },
+      "onerror": [
+        {
+          "flow": [
+            {
+              "id": 906,
+              "module": "slack:ActionPostMessage",
+              "version": 1,
+              "parameters": {},
+              "mapper": {
+                "channel": "#support-admin",
+                "text": "Support agent fallback triggered in Make scenario B. Check execution history."
+              },
+              "metadata": {
+                "designer": {
+                  "x": 0,
+                  "y": 0
+                },
+                "restore": {
+                  "expect": {}
+                }
+              }
+            },
+            {
+              "id": 907,
+              "module": "gateway:WebhookRespond",
+              "version": 1,
+              "parameters": {},
+              "mapper": {
+                "status": 200,
+                "body": "{\"reply\":\"Sorry, something went wrong on our side. A human teammate has been notified.\",\"decision\":\"fallback\"}"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 300,
+                  "y": 0
+                },
+                "restore": {
+                  "expect": {}
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "module": "http:ActionSendData",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "url": "https://api.openai.com/v1/chat/completions",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer {{OPENAI_API_KEY}}"
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "parseResponse": true,
+        "body": "{{GROUNDEDNESS_BODY}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 2100,
+          "y": 0
+        },
+        "restore": {
+          "expect": {}
+        }
+      },
+      "onerror": [
+        {
+          "flow": [
+            {
+              "id": 908,
+              "module": "slack:ActionPostMessage",
+              "version": 1,
+              "parameters": {},
+              "mapper": {
+                "channel": "#support-admin",
+                "text": "Support agent fallback triggered in Make scenario B. Check execution history."
+              },
+              "metadata": {
+                "designer": {
+                  "x": 0,
+                  "y": 0
+                },
+                "restore": {
+                  "expect": {}
+                }
+              }
+            },
+            {
+              "id": 909,
+              "module": "gateway:WebhookRespond",
+              "version": 1,
+              "parameters": {},
+              "mapper": {
+                "status": 200,
+                "body": "{\"reply\":\"Sorry, something went wrong on our side. A human teammate has been notified.\",\"decision\":\"fallback\"}"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 300,
+                  "y": 0
+                },
+                "restore": {
+                  "expect": {}
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "module": "json:ParseJSON",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "json": "{{8.data.choices[1].message.content}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 2400,
+          "y": 0
+        },
+        "restore": {
+          "expect": {}
+        }
+      }
+    },
+    {
+      "id": 10,
+      "module": "builtin:BasicRouter",
+      "version": 1,
+      "parameters": {},
+      "mapper": {},
+      "metadata": {
+        "designer": {
+          "x": 2700,
+          "y": 0
+        }
+      },
+      "routes": [
+        {
+          "flow": [
+            {
+              "id": 11,
+              "module": "http:ActionSendData",
+              "version": 1,
+              "parameters": {},
+              "mapper": {
+                "url": "{{HELPDESK_TICKETS_URL}}",
+                "method": "post",
+                "headers": [
+                  {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "bodyType": "raw",
+                "contentType": "application/json",
+                "parseResponse": true,
+                "body": "{{TICKET_BODY}}"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 3000,
+                  "y": 0
+                },
+                "restore": {
+                  "expect": {}
+                }
+              }
+            },
+            {
+              "id": 12,
+              "module": "slack:ActionPostMessage",
+              "version": 1,
+              "parameters": {},
+              "mapper": {
+                "channel": "#support-escalations",
+                "text": "Escalated conversation from {{1.email}} \u2014 see ticket."
+              },
+              "metadata": {
+                "designer": {
+                  "x": 3300,
+                  "y": 0
+                },
+                "restore": {
+                  "expect": {}
+                }
+              }
+            },
+            {
+              "id": 13,
+              "module": "gateway:WebhookRespond",
+              "version": 1,
+              "parameters": {},
+              "mapper": {
+                "status": 200,
+                "body": "{\"reply\":\"{{ESCALATION_REPLY}}\",\"decision\":\"escalated\"}"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 3600,
+                  "y": 0
+                },
+                "restore": {
+                  "expect": {}
+                }
+              }
+            }
+          ],
+          "filter": {
+            "name": "Escalate",
+            "conditions": [
+              [
+                {
+                  "a": "{{9.passed}}",
+                  "o": "boolean:false"
+                }
+              ]
+            ]
+          }
+        },
+        {
+          "flow": [
+            {
+              "id": 14,
+              "module": "http:ActionSendData",
+              "version": 1,
+              "parameters": {},
+              "mapper": {
+                "url": "{{SUPABASE_URL}}/rest/v1/messages",
+                "method": "post",
+                "headers": [
+                  {
+                    "name": "apikey",
+                    "value": "{{SUPABASE_SERVICE_KEY}}"
+                  },
+                  {
+                    "name": "Authorization",
+                    "value": "Bearer {{SUPABASE_SERVICE_KEY}}"
+                  },
+                  {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "bodyType": "raw",
+                "contentType": "application/json",
+                "parseResponse": true,
+                "body": "{{LOG_BODY}}"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 3000,
+                  "y": 0
+                },
+                "restore": {
+                  "expect": {}
+                }
+              }
+            },
+            {
+              "id": 15,
+              "module": "gateway:WebhookRespond",
+              "version": 1,
+              "parameters": {},
+              "mapper": {
+                "status": 200,
+                "body": "{\"reply\":\"{{7.data.choices[1].message.content}}\",\"decision\":\"answered\"}"
+              },
+              "metadata": {
+                "designer": {
+                  "x": 3300,
+                  "y": 0
+                },
+                "restore": {
+                  "expect": {}
+                }
+              }
+            }
+          ],
+          "filter": {
+            "name": "Answer",
+            "conditions": [
+              [
+                {
+                  "a": "{{9.passed}}",
+                  "o": "boolean:true"
+                }
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "instant": true,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": true,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    },
+    "zone": "eu1.make.com"
+  }
+}

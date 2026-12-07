@@ -1,0 +1,26 @@
+<!-- ============================================================================
+  AI Customer Support Agent (RAG) — embed snippet
+  Paste before </body> on every page (Shopify: theme.liquid; WooCommerce /
+  WordPress: footer or a "header/footer scripts" plugin; any site: template).
+  Replace the three REPLACE_ values. Host support-widget.js/.css on your CDN
+  or serve them from this repo's widget/ folder.
+============================================================================= -->
+<link rel="stylesheet" href="https://YOUR-CDN.example.com/support-widget.css">
+<script>
+  window.SupportAgentConfig = {
+    apiBaseUrl: 'https://YOUR-N8N-HOST.example.com',
+    clientId: 'REPLACE_WITH_CLIENT_UUID',
+    apiKey: 'REPLACE_WITH_WEBHOOK_KEY',
+    companyName: 'Your Store',
+    primaryColor: '#0f766e',
+    position: 'bottom-right',
+    greeting: 'Hi! Ask us anything about your order, shipping or returns.',
+    launcherLabel: 'Chat with us',
+    suggestedQuestions: ['Where is my order?', 'What is your return policy?', 'Talk to a human'],
+    showSources: true,
+    csatEnabled: true,
+    collectEmail: false,
+    privacyUrl: 'https://www.yourstore.example/privacy'
+  };
+</script>
+<script src="https://YOUR-CDN.example.com/support-widget.js" defer></script>

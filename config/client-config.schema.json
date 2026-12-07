@@ -1,0 +1,521 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-support-agent-rag.example/client-config.schema.json",
+  "title": "AI Customer Support Agent (RAG) \u2014 client config",
+  "type": "object",
+  "required": [
+    "company_name"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "company_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tone": {
+      "type": "string",
+      "enum": [
+        "friendly",
+        "professional",
+        "concise"
+      ]
+    },
+    "default_language": {
+      "type": "string",
+      "pattern": "^[a-z]{2}(-[A-Z]{2})?$"
+    },
+    "languages": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "timezone": {
+      "type": "string",
+      "description": "IANA timezone, e.g. Europe/London"
+    },
+    "business_hours": {
+      "type": "object",
+      "description": "Keys mon..sun; missing day = closed. Times HH:MM 24h.",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "open",
+          "close"
+        ],
+        "properties": {
+          "open": {
+            "type": "string",
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+          },
+          "close": {
+            "type": "string",
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+          }
+        }
+      }
+    },
+    "sla_first_response": {
+      "type": "string"
+    },
+    "allowed_topics": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "forbidden_topics": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "brand_do_and_dont": {
+      "type": "string"
+    },
+    "policies_summary": {
+      "type": "string"
+    },
+    "models": {
+      "type": "object",
+      "properties": {
+        "cheap": {
+          "type": "string"
+        },
+        "strong": {
+          "type": "string"
+        },
+        "embedding": {
+          "type": "string",
+          "description": "Must produce 1536-dim vectors for the shipped schema (text-embedding-3-small)."
+        }
+      }
+    },
+    "prices_per_1m_tokens_usd": {
+      "type": "object",
+      "properties": {
+        "cheap": {
+          "type": "number",
+          "minimum": 0
+        },
+        "strong": {
+          "type": "number",
+          "minimum": 0
+        },
+        "embedding": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "chunk_target_tokens": {
+      "type": "integer",
+      "minimum": 100,
+      "maximum": 2000
+    },
+    "chunk_max_tokens": {
+      "type": "integer",
+      "minimum": 100,
+      "maximum": 4000
+    },
+    "chunk_overlap_tokens": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 400
+    },
+    "embedding_batch_size": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2048
+    },
+    "embedding_max_retries": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10
+    },
+    "sources": {
+      "type": "object",
+      "properties": {
+        "google_drive": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "folder_id": {
+              "type": "string"
+            }
+          }
+        },
+        "notion": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            }
+          }
+        },
+        "website": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "sitemap_url": {
+              "type": "string",
+              "format": "uri"
+            },
+            "max_pages": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "exclude_patterns": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "help_center": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "provider": {
+              "type": "string",
+              "enum": [
+                "zendesk",
+                "shopify"
+              ]
+            },
+            "zendesk_subdomain": {
+              "type": "string"
+            },
+            "shopify_store": {
+              "type": "string"
+            }
+          }
+        },
+        "upload": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    },
+    "retrieval": {
+      "type": "object",
+      "properties": {
+        "top_k": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "rerank_top": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "min_similarity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "min_relevance": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "rerank_enabled": {
+          "type": "boolean"
+        },
+        "multi_query": {
+          "type": "boolean"
+        }
+      }
+    },
+    "escalation": {
+      "type": "object",
+      "properties": {
+        "min_relevance": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "low_intent_confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "refund_limit": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Refunds above this amount (store currency) always escalate."
+        },
+        "repeat_limit": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "escalate_on_negative": {
+          "type": "boolean"
+        }
+      }
+    },
+    "rate_limit": {
+      "type": "object",
+      "properties": {
+        "per_minute": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "per_hour": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "return_policy": {
+      "type": "object",
+      "properties": {
+        "window_days": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "excluded_categories": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "refund_method": {
+          "type": "string"
+        },
+        "restocking_fee_percent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        }
+      }
+    },
+    "vip": {
+      "type": "object",
+      "properties": {
+        "min_total_spent": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "helpdesk": {
+      "type": "object",
+      "properties": {
+        "provider": {
+          "type": "string",
+          "enum": [
+            "zendesk",
+            "freshdesk",
+            "zoho",
+            "hubspot",
+            "sheets",
+            "email"
+          ]
+        },
+        "zendesk_subdomain": {
+          "type": "string"
+        },
+        "freshdesk_domain": {
+          "type": "string"
+        },
+        "zoho_org_id": {
+          "type": "string"
+        },
+        "hubspot_pipeline": {
+          "type": "string"
+        },
+        "support_email": {
+          "type": "string",
+          "format": "email"
+        }
+      }
+    },
+    "commerce": {
+      "type": "object",
+      "properties": {
+        "provider": {
+          "type": "string",
+          "enum": [
+            "shopify",
+            "woocommerce",
+            "none"
+          ]
+        },
+        "shopify_store": {
+          "type": "string"
+        },
+        "woocommerce_url": {
+          "type": "string"
+        }
+      }
+    },
+    "whatsapp_provider": {
+      "type": "string",
+      "enum": [
+        "twilio",
+        "meta"
+      ]
+    },
+    "email_provider": {
+      "type": "string",
+      "enum": [
+        "gmail"
+      ]
+    },
+    "slack_escalation_channel": {
+      "type": "string"
+    },
+    "slack_admin_channel": {
+      "type": "string"
+    },
+    "slack_summary_channel": {
+      "type": "string"
+    },
+    "slack_review_channel": {
+      "type": "string"
+    },
+    "slack_reports_channel": {
+      "type": "string"
+    },
+    "public_base_url": {
+      "type": "string",
+      "description": "Overrides N8N_PUBLIC_URL for Workflow C review links."
+    },
+    "max_reply_chars": {
+      "type": "integer",
+      "minimum": 200,
+      "maximum": 8000
+    },
+    "memory_messages": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50
+    },
+    "summarize_after_messages": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 200
+    },
+    "gap_review": {
+      "type": "object",
+      "properties": {
+        "min_occurrences": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_clusters_per_run": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50
+        },
+        "stale_days": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "cluster_similarity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "analytics": {
+      "type": "object",
+      "properties": {
+        "deflection_target": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "p95_latency_max_ms": {
+          "type": "integer",
+          "minimum": 100
+        },
+        "csat_min": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "cost_per_conversation_max": {
+          "type": "number",
+          "minimum": 0
+        },
+        "fallback_rate_max": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "stale_doc_days": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "health_fallback_rate_max": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "health_p95_max_ms": {
+          "type": "integer",
+          "minimum": 100
+        }
+      }
+    },
+    "report_emails": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "email"
+      }
+    },
+    "sheets_export_enabled": {
+      "type": "boolean"
+    },
+    "widget": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "primary_color": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "position": {
+          "type": "string",
+          "enum": [
+            "bottom-right",
+            "bottom-left"
+          ]
+        },
+        "greeting": {
+          "type": "string"
+        },
+        "launcher_label": {
+          "type": "string"
+        },
+        "show_sources": {
+          "type": "boolean"
+        },
+        "csat_enabled": {
+          "type": "boolean"
+        },
+        "privacy_url": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

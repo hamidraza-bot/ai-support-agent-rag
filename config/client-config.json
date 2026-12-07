@@ -1,0 +1,181 @@
+{
+  "company_name": "Demo Store",
+  "tone": "friendly",
+  "default_language": "en",
+  "languages": [
+    "en",
+    "es"
+  ],
+  "timezone": "Europe/London",
+  "business_hours": {
+    "mon": {
+      "open": "09:00",
+      "close": "17:00"
+    },
+    "tue": {
+      "open": "09:00",
+      "close": "17:00"
+    },
+    "wed": {
+      "open": "09:00",
+      "close": "17:00"
+    },
+    "thu": {
+      "open": "09:00",
+      "close": "17:00"
+    },
+    "fri": {
+      "open": "09:00",
+      "close": "17:00"
+    }
+  },
+  "sla_first_response": "2 business hours",
+  "allowed_topics": [
+    "products",
+    "orders",
+    "shipping",
+    "returns",
+    "refunds",
+    "billing",
+    "account help"
+  ],
+  "forbidden_topics": [
+    "legal advice",
+    "medical advice",
+    "competitor pricing"
+  ],
+  "brand_do_and_dont": "Do be warm and concise. Do not promise discounts, refunds or delivery dates that are not in the retrieved context.",
+  "policies_summary": "",
+  "models": {
+    "cheap": "gpt-4o-mini",
+    "strong": "gpt-4o",
+    "embedding": "text-embedding-3-small"
+  },
+  "prices_per_1m_tokens_usd": {
+    "cheap": 0.15,
+    "strong": 2.5,
+    "embedding": 0.02
+  },
+  "embedding_model": "text-embedding-3-small",
+  "embedding_price_per_1m_tokens_usd": 0.02,
+  "chunk_target_tokens": 650,
+  "chunk_max_tokens": 800,
+  "chunk_overlap_tokens": 80,
+  "embedding_batch_size": 100,
+  "embedding_max_retries": 5,
+  "sources": {
+    "google_drive": {
+      "enabled": true,
+      "folder_id": "REPLACE_WITH_DRIVE_FOLDER_ID"
+    },
+    "notion": {
+      "enabled": false
+    },
+    "website": {
+      "enabled": true,
+      "sitemap_url": "https://www.demostore.example/sitemap.xml",
+      "max_pages": 500,
+      "exclude_patterns": [
+        "/cart",
+        "/checkout",
+        "/account"
+      ]
+    },
+    "help_center": {
+      "enabled": false,
+      "provider": "zendesk",
+      "zendesk_subdomain": "",
+      "shopify_store": ""
+    },
+    "upload": {
+      "enabled": true
+    }
+  },
+  "retrieval": {
+    "top_k": 20,
+    "rerank_top": 5,
+    "min_similarity": 0.3,
+    "min_relevance": 0.35,
+    "rerank_enabled": true,
+    "multi_query": true
+  },
+  "escalation": {
+    "min_relevance": 0.35,
+    "low_intent_confidence": 0.55,
+    "refund_limit": 100,
+    "repeat_limit": 3,
+    "escalate_on_negative": true
+  },
+  "rate_limit": {
+    "per_minute": 10,
+    "per_hour": 60
+  },
+  "return_policy": {
+    "window_days": 30,
+    "excluded_categories": [
+      "final_sale",
+      "hygiene",
+      "gift_card",
+      "digital"
+    ],
+    "refund_method": "original_payment_method",
+    "restocking_fee_percent": 0
+  },
+  "vip": {
+    "min_total_spent": 500
+  },
+  "helpdesk": {
+    "provider": "zendesk",
+    "zendesk_subdomain": "demostore",
+    "freshdesk_domain": "",
+    "zoho_org_id": "",
+    "hubspot_pipeline": "",
+    "support_email": "support@demostore.example"
+  },
+  "commerce": {
+    "provider": "shopify",
+    "shopify_store": "demostore.myshopify.com",
+    "woocommerce_url": ""
+  },
+  "whatsapp_provider": "twilio",
+  "email_provider": "gmail",
+  "slack_escalation_channel": "#support-escalations",
+  "slack_admin_channel": "#support-admin",
+  "slack_summary_channel": "#support-admin",
+  "slack_review_channel": "#support-kb-review",
+  "slack_reports_channel": "#support-reports",
+  "public_base_url": "",
+  "max_reply_chars": 1200,
+  "memory_messages": 10,
+  "summarize_after_messages": 16,
+  "gap_review": {
+    "min_occurrences": 2,
+    "max_clusters_per_run": 10,
+    "stale_days": 90,
+    "cluster_similarity": 0.5
+  },
+  "analytics": {
+    "deflection_target": 0.6,
+    "p95_latency_max_ms": 10000,
+    "csat_min": 4.0,
+    "cost_per_conversation_max": 0.5,
+    "fallback_rate_max": 0.02,
+    "stale_doc_days": 90,
+    "health_fallback_rate_max": 0.05,
+    "health_p95_max_ms": 15000
+  },
+  "report_emails": [
+    "owner@demostore.example"
+  ],
+  "sheets_export_enabled": false,
+  "widget": {
+    "enabled": true,
+    "primary_color": "#0f766e",
+    "position": "bottom-right",
+    "greeting": "Hi! Ask us anything about your order, shipping or returns.",
+    "launcher_label": "Chat with us",
+    "show_sources": true,
+    "csat_enabled": true,
+    "privacy_url": "https://www.demostore.example/privacy"
+  }
+}

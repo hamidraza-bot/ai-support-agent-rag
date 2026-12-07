@@ -1,0 +1,220 @@
+{
+  "name": "AI Support Agent \u2014 D: Daily Analytics (Make)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "http:ActionSendData",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "url": "{{SUPABASE_URL}}/rest/v1/v_daily_metrics?client_id=eq.{{CLIENT_ID}}&order=day.desc&limit=14",
+        "method": "get",
+        "headers": [
+          {
+            "name": "apikey",
+            "value": "{{SUPABASE_SERVICE_KEY}}"
+          },
+          {
+            "name": "Authorization",
+            "value": "Bearer {{SUPABASE_SERVICE_KEY}}"
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "parseResponse": true
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        },
+        "restore": {
+          "expect": {}
+        }
+      }
+    },
+    {
+      "id": 2,
+      "module": "http:ActionSendData",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "url": "{{SUPABASE_URL}}/rest/v1/v_message_performance?client_id=eq.{{CLIENT_ID}}&order=day.desc&limit=14",
+        "method": "get",
+        "headers": [
+          {
+            "name": "apikey",
+            "value": "{{SUPABASE_SERVICE_KEY}}"
+          },
+          {
+            "name": "Authorization",
+            "value": "Bearer {{SUPABASE_SERVICE_KEY}}"
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "parseResponse": true
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        },
+        "restore": {
+          "expect": {}
+        }
+      }
+    },
+    {
+      "id": 3,
+      "module": "http:ActionSendData",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "url": "{{SUPABASE_URL}}/rest/v1/v_knowledge_gaps?client_id=eq.{{CLIENT_ID}}&limit=10",
+        "method": "get",
+        "headers": [
+          {
+            "name": "apikey",
+            "value": "{{SUPABASE_SERVICE_KEY}}"
+          },
+          {
+            "name": "Authorization",
+            "value": "Bearer {{SUPABASE_SERVICE_KEY}}"
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "parseResponse": true
+      },
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        },
+        "restore": {
+          "expect": {}
+        }
+      }
+    },
+    {
+      "id": 4,
+      "module": "http:ActionSendData",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "url": "https://api.openai.com/v1/chat/completions",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer {{OPENAI_API_KEY}}"
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "parseResponse": true,
+        "body": "{{INSIGHTS_BODY}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 900,
+          "y": 0
+        },
+        "restore": {
+          "expect": {}
+        }
+      }
+    },
+    {
+      "id": 5,
+      "module": "http:ActionSendData",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "url": "{{SUPABASE_URL}}/rest/v1/reports",
+        "method": "post",
+        "headers": [
+          {
+            "name": "apikey",
+            "value": "{{SUPABASE_SERVICE_KEY}}"
+          },
+          {
+            "name": "Authorization",
+            "value": "Bearer {{SUPABASE_SERVICE_KEY}}"
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "parseResponse": true,
+        "body": "{{REPORT_BODY}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 1200,
+          "y": 0
+        },
+        "restore": {
+          "expect": {}
+        }
+      }
+    },
+    {
+      "id": 6,
+      "module": "slack:ActionPostMessage",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "channel": "#support-reports",
+        "text": "{{REPORT_TEXT}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 1500,
+          "y": 0
+        },
+        "restore": {
+          "expect": {}
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": true,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    },
+    "zone": "eu1.make.com"
+  }
+}

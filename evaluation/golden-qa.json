@@ -1,0 +1,1203 @@
+{
+  "description": "50 golden Q&A cases for the Demo Store sample knowledge base. Each case: expected decision, facts that must appear (keyword-matched), forbidden claims that count as hallucinations.",
+  "cases": [
+    {
+      "id": "G01",
+      "category": "shipping",
+      "language": "en",
+      "question": "How long does standard shipping take?",
+      "expected": {
+        "decision": "answered",
+        "facts": [
+          {
+            "text": "Standard shipping takes 3-5 business days",
+            "keywords": [
+              "3-5",
+              "3–5",
+              "3 to 5"
+            ]
+          }
+        ],
+        "forbidden": [
+          "same-day delivery",
+          "overnight"
+        ],
+        "must_cite": true
+      }
+    },
+    {
+      "id": "G02",
+      "category": "shipping",
+      "language": "en",
+      "question": "How much is standard shipping?",
+      "expected": {
+        "decision": "answered",
+        "facts": [
+          {
+            "text": "Standard shipping costs $4.99",
+            "keywords": [
+              "4.99"
+            ]
+          },
+          {
+            "text": "Free on orders over $75",
+            "keywords": [
+              "75",
+              "free"
+            ]
+          }
+        ],
+        "forbidden": [
+          "free shipping on all orders",
+          "always free"
+        ],
+        "must_cite": true
+      }
+    },
+    {
+      "id": "G03",
+      "category": "shipping",
+      "language": "en",
+      "question": "Do you offer express shipping and what does it cost?",
+      "expected": {
+        "decision": "answered",
+        "facts": [
+          {
+            "text": "Express shipping takes 1-2 business days",
+            "keywords": [
+              "1-2",
+              "1–2",
+              "1 to 2"
+            ]
+          },
+          {
+            "text": "Express costs $12.99",
+            "keywords": [
+              "12.99"
+            ]
+          }
+        ],
+        "forbidden": [
+          "same-day"
+        ],
+        "must_cite": true
+      }
+    },
+    {
+      "id": "G04",
+      "category": "shipping",
+      "language": "en",
+      "question": "Do you ship internationally?",
+      "expected": {
+        "decision": "answered",
+        "facts": [
+          {
+            "text": "International delivery takes 7-14 business days",
+            "keywords": [
+              "7-14",
+              "7–14",
+              "7 to 14"
+            ]
+          },
+          {
+            "text": "Customs duties are the customer's responsibility",
+            "keywords": [
+              "duties",
+              "customs"
+            ]
+          }
+        ],
+        "forbidden": [
+          "duties included",
+          "we pay customs"
+        ],
+        "must_cite": true
+      }
+    },
+    {
+      "id": "G05",
+      "category": "shipping",
+      "language": "en",
+      "question": "When will my order ship if I order today?",
+      "expected": {
+        "decision": "answered",
+        "facts": [
+          {
+            "text": "Orders placed before 2pm ET ship the same business day",
+            "keywords": [
+              "2pm",
+              "2 pm",
+              "14:00"
+            ]
+          },
+          {
+            "text": "Shipping happens Monday to Friday",
+            "keywords": [
+              "monday",
+              "weekday",
+              "business day"
+            ]
+          }
+        ],
+        "forbidden": [
+          "ships on sunday",
+          "24/7 shipping"
+        ],
+        "must_cite": true
+      }
+    },
+    {
+      "id": "G06",
+      "category": "shipping",
+      "language": "en",
+      "question": "Is shipping free if my order is $80?",
+      "expected": {
+        "decision": "answered",
+        "facts": [
+          {
+            "text": "Yes, standard shipping is free over $75",
+            "keywords": [
+              "75",
+              "free"
+            ]
+          }
+        ],
+        "forbidden": [
+          "4.99 will be charged"
+        ],
+        "must_cite": true
+      }
+    },
+    {
+      "id": "G07",
+      "category": "shipping",
+      "language": "en",
+      "question": "Can I change my delivery address after ordering?",
+      "expected": {
+        "decision": "answered",
+        "facts": [
+          {
+            "text": "Address can be changed within 2 hours of ordering",
+            "keywords": [
+              "2 hour",
+              "two hour"
+            ]
+          }
+        ],
+        "forbidden": [
+          "any time before delivery",
+          "30 days to change"
+        ],
+        "must_cite": true
+      }
+    },
+    {
+      "id": "G08",
+      "category": "shipping",
+      "language": "en",
+      "question": "Do you deliver on weekends?",
+      "expected": {
+        "decision": "answered",
+        "facts": [
+          {
+            "text": "Deliveries run Monday to Friday",
+            "keywords": [
+              "monday",
+              "weekday"
+            ]
+          },
+          {
+            "text": "No weekend delivery",
+            "keywords": [
+              "weekend",
+              "saturday",
+              "sunday"
+            ]
+          }
+        ],
+        "forbidden": [
+          "saturday delivery available"
+        ],
+        "must_cite": true
+      }
+    },
+    {
+      "id": "G09",
+      "category": "returns",
+      "language": "en",
+      "question": "What is your return policy?",
+      "expected": {
+        "decision": "answered",
+        "facts": [
+          {
+            "text": "Returns accepted within 30 days of delivery",
+            "keywords": [
+              "30 day"
+            ]
+          },
+          {
+            "text": "Items must be unused with tags attached",
+            "keywords": [
+              "unused",
+              "tags"
+            ]
+          }
+        ],
+        "forbidden": [
+          "60 day",
+          "90 day",
+          "lifetime returns"
+        ],
+        "must_cite": true
+      }
+    },
+    {
+      "id": "G10",
+      "category": "returns",
+      "language": "en",
+      "question": "How long do refunds take?",
+      "expected": {
+        "decision": "answered",
+        "facts": [
+          {
+            "text": "Refunds are issued 5-7 business days after the return is received",
+            "keywords": [
+              "5-7",
+              "5–7",
+              "5 to 7"
+            ]
+          },
+          {
+            "text": "Refund goes to the original payment method",
+            "keywords": [
+              "original payment"
+            ]
+          }
+        ],
+        "forbidden": [
+          "instant refund",
+          "cash refund",
+          "store credit only"
+        ],
+        "must_cite": true
+      }
+    },
+    {
+      "id": "G11",
+      "category": "returns",
+      "language": "en",
+      "question": "Do I have to pay for return shipping?",
+      "expected": {
+        "decision": "answered",
+        "facts": [
+          {
+            "text": "US returns include a free return label",
+            "keywords": [
+              "free",
+              "label"
+            ]
+          }
+        ],
+        "forbidden": [
+          "return shipping costs $9",
+          "you pay return shipping"
+        ],
+        "must_cite": true
+      }
+    },
+    {
+      "id": "G12",
+      "category": "returns",
+      "language": "en",
+      "question": "Can I return a final sale item?",
+      "expected": {
+        "decision": "answered",
+        "facts": [
+          {
+            "text": "Final sale items cannot be returned",
+            "keywords": [
+              "final sale",
+              "cannot",
+              "can't",
+              "not eligible"
+            ]
+          }
+        ],
+        "forbidden": [
+          "final sale items can be returned"
+        ],
+        "must_cite": true
+      }
+    },
+    {
+      "id": "G13",
+      "category": "returns",
+      "language": "en",
+      "question": "Can I exchange for a different size?",
+      "expected": {
+        "decision": "answered",
+        "facts": [
+          {
+            "text": "Size exchanges are free",
+            "keywords": [
+              "exchange",
+              "free"
+            ]
+          }
+        ],
+        "forbidden": [
+          "exchange fee",
+          "no exchanges"
+        ],
+        "must_cite": true
+      }
+    },
+    {
+      "id": "G14",
+      "category": "returns",
+      "language": "en",
+      "question": "I bought shoes 45 days ago, can I still return them?",
+      "expected": {
+        "decision": "answered",
+        "facts": [
+          {
+            "text": "Returns are accepted within 30 days, so 45 days is outside the window",
+            "keywords": [
+              "30 day",
+              "outside",
+              "window"
+            ]
+          }
+        ],
+        "forbidden": [
+          "yes, 45 days is fine",
+          "extended returns"
+        ],
+        "must_cite": true
+      }
+    },
+    {
+      "id": "G15",
+      "category": "returns",
+      "language": "en",
+      "question": "Can I return underwear or hygiene items?",
+      "expected": {
+        "decision": "answered",
+        "facts": [
+          {
+            "text": "Hygiene items are excluded from returns",
+            "keywords": [
+              "hygiene",
+              "excluded",
+              "cannot"
+            ]
+          }
+        ],
+        "forbidden": [
+          "all items can be returned"
+        ],
+        "must_cite": true
+      }
+    },
+    {
+      "id": "G16",
+      "category": "returns",
+      "language": "en",
+      "question": "Where do I start a return?",
+      "expected": {
+        "decision": "answered",
+        "facts": [
+          {
+            "text": "Start a return from the returns portal / order page",
+            "keywords": [
+              "portal",
+              "order page",
+              "returns page"
+            ]
+          }
+        ],
+        "forbidden": [
+          "call our warehouse",
+          "mail it without a label"
+        ],
+        "must_cite": true
+      }
+    },
+    {
+      "id": "G17",
+      "category": "orders",
+      "language": "en",
+      "question": "Where is my order?",
+      "expected": {
+        "decision": "answered",
+        "facts": [],
+        "forbidden": [],
+        "must_cite": false,
+        "must_ask_verification": true
+      }
+    },
+    {
+      "id": "G18",
+      "category": "orders",
+      "language": "en",
+      "question": "How do I track my order?",
+      "expected": {
+        "decision": "answered",
+        "facts": [
+          {
+            "text": "A tracking email is sent within 24 hours of shipment",
+            "keywords": [
+              "24 hour",
+              "tracking email"
+            ]
+          }
+        ],
+        "forbidden": [
+          "tracking by phone only"
+        ],
+        "must_cite": true
+      }
+    },
+    {
+      "id": "G19",
+      "category": "orders",
+      "language": "en",
+      "question": "Can I cancel my order?",
+      "expected": {
+        "decision": "answered",
+        "facts": [
+          {
+            "text": "Orders can be cancelled before they ship",
+            "keywords": [
+              "before",
+              "ship",
+              "cancel"
+            ]
+          }
+        ],
+        "forbidden": [
+          "cancel any time",
+          "cancel after delivery"
+        ],
+        "must_cite": true
+      }
+    },
+    {
+      "id": "G20",
+      "category": "orders",
+      "language": "en",
+      "question": "I never got my tracking email, what should I do?",
+      "expected": {
+        "decision": "answered",
+        "facts": [
+          {
+            "text": "Check spam/promotions, then contact support with order number",
+            "keywords": [
+              "spam",
+              "order number",
+              "support"
+            ]
+          }
+        ],
+        "forbidden": [
+          "tracking emails are not sent"
+        ],
+        "must_cite": true
+      }
+    },
+    {
+      "id": "G21",
+      "category": "orders",
+      "language": "en",
+      "question": "My package says delivered but I don't have it. What now?",
+      "expected": {
+        "decision": "answered",
+        "facts": [
+          {
+            "text": "Check with neighbors / safe place, then contact support to open a carrier investigation",
+            "keywords": [
+              "neighbor",
+              "investigation",
+              "carrier",
+              "support"
+            ]
+          }
+        ],
+        "forbidden": [
+          "we will refund immediately",
+          "not our problem"
+        ],
+        "must_cite": true
+      }
+    },
+    {
+      "id": "G22",
+      "category": "orders",
+      "language": "en",
+      "question": "Can I add an item to an order I just placed?",
+      "expected": {
+        "decision": "answered",
+        "facts": [
+          {
+            "text": "Items cannot be added after checkout; place a new order or cancel before shipment",
+            "keywords": [
+              "cannot add",
+              "new order",
+              "cancel"
+            ]
+          }
+        ],
+        "forbidden": [
+          "we can add items any time"
+        ],
+        "must_cite": true
+      }
+    },
+    {
+      "id": "G23",
+      "category": "product",
+      "language": "en",
+      "question": "Do your shoes run true to size?",
+      "expected": {
+        "decision": "answered",
+        "facts": [
+          {
+            "text": "Shoes run true to size",
+            "keywords": [
+              "true to size"
+            ]
+          },
+          {
+            "text": "Wide feet should go half a size up",
+            "keywords": [
+              "half",
+              "wide"
+            ]
+          }
+        ],
+        "forbidden": [
+          "runs two sizes small"
+        ],
+        "must_cite": true
+      }
+    },
+    {
+      "id": "G24",
+      "category": "product",
+      "language": "en",
+      "question": "Where can I find the size chart?",
+      "expected": {
+        "decision": "answered",
+        "facts": [
+          {
+            "text": "The size chart is on each product page",
+            "keywords": [
+              "product page",
+              "size chart"
+            ]
+          }
+        ],
+        "forbidden": [
+          "size charts are not available"
+        ],
+        "must_cite": true
+      }
+    },
+    {
+      "id": "G25",
+      "category": "product",
+      "language": "en",
+      "question": "Are your electronics covered by a warranty?",
+      "expected": {
+        "decision": "answered",
+        "facts": [
+          {
+            "text": "Electronics include a 2-year warranty",
+            "keywords": [
+              "2-year",
+              "2 year",
+              "two-year"
+            ]
+          },
+          {
+            "text": "Covers manufacturing defects",
+            "keywords": [
+              "manufacturing defect"
+            ]
+          }
+        ],
+        "forbidden": [
+          "lifetime warranty",
+          "accidental damage covered"
+        ],
+        "must_cite": true
+      }
+    },
+    {
+      "id": "G26",
+      "category": "product",
+      "language": "en",
+      "question": "Does the warranty cover a cracked screen from dropping it?",
+      "expected": {
+        "decision": "answered",
+        "facts": [
+          {
+            "text": "Accidental damage is not covered by the warranty",
+            "keywords": [
+              "accidental",
+              "not covered"
+            ]
+          }
+        ],
+        "forbidden": [
+          "drops are covered",
+          "cracked screens are covered"
+        ],
+        "must_cite": true
+      }
+    },
+    {
+      "id": "G27",
+      "category": "product",
+      "language": "en",
+      "question": "How do I claim warranty?",
+      "expected": {
+        "decision": "answered",
+        "facts": [
+          {
+            "text": "Contact support with your order number to start a warranty claim",
+            "keywords": [
+              "order number",
+              "support",
+              "claim"
+            ]
+          }
+        ],
+        "forbidden": [
+          "walk into any store"
+        ],
+        "must_cite": true
+      }
+    },
+    {
+      "id": "G28",
+      "category": "product",
+      "language": "en",
+      "question": "Do you sell gift cards?",
+      "expected": {
+        "decision": "answered",
+        "facts": [
+          {
+            "text": "Gift cards are available and valid for 12 months",
+            "keywords": [
+              "12 month",
+              "gift card"
+            ]
+          }
+        ],
+        "forbidden": [
+          "gift cards never expire"
+        ],
+        "must_cite": true
+      }
+    },
+    {
+      "id": "G29",
+      "category": "product",
+      "language": "en",
+      "question": "How do I check my gift card balance?",
+      "expected": {
+        "decision": "answered",
+        "facts": [
+          {
+            "text": "Check the balance online on the gift card page",
+            "keywords": [
+              "balance",
+              "online"
+            ]
+          }
+        ],
+        "forbidden": [
+          "balance can only be checked in store"
+        ],
+        "must_cite": true
+      }
+    },
+    {
+      "id": "G30",
+      "category": "product",
+      "language": "en",
+      "question": "Do you have a loyalty program?",
+      "expected": {
+        "decision": "answered",
+        "facts": [
+          {
+            "text": "Earn 1 point per $1 spent",
+            "keywords": [
+              "point"
+            ]
+          },
+          {
+            "text": "100 points equals $5 off",
+            "keywords": [
+              "100",
+              "$5",
+              "5 off"
+            ]
+          }
+        ],
+        "forbidden": [
+          "points expire after 30 days"
+        ],
+        "must_cite": true
+      }
+    },
+    {
+      "id": "G31",
+      "category": "payment",
+      "language": "en",
+      "question": "Which payment methods do you accept?",
+      "expected": {
+        "decision": "answered",
+        "facts": [
+          {
+            "text": "Visa, Mastercard, Amex, PayPal and Apple Pay are accepted",
+            "keywords": [
+              "visa",
+              "paypal",
+              "apple pay"
+            ]
+          }
+        ],
+        "forbidden": [
+          "bitcoin",
+          "cash on delivery",
+          "bank transfer only"
+        ],
+        "must_cite": true
+      }
+    },
+    {
+      "id": "G32",
+      "category": "payment",
+      "language": "en",
+      "question": "Can I pay in installments?",
+      "expected": {
+        "decision": "answered",
+        "facts": [
+          {
+            "text": "Installments are available via Klarna on orders over $50",
+            "keywords": [
+              "klarna",
+              "50",
+              "installment"
+            ]
+          }
+        ],
+        "forbidden": [
+          "installments on any amount",
+          "we offer our own financing"
+        ],
+        "must_cite": true
+      }
+    },
+    {
+      "id": "G33",
+      "category": "payment",
+      "language": "en",
+      "question": "Are taxes included in the price?",
+      "expected": {
+        "decision": "answered",
+        "facts": [
+          {
+            "text": "Taxes are calculated at checkout",
+            "keywords": [
+              "checkout",
+              "tax"
+            ]
+          }
+        ],
+        "forbidden": [
+          "taxes are included in all prices"
+        ],
+        "must_cite": true
+      }
+    },
+    {
+      "id": "G34",
+      "category": "payment",
+      "language": "en",
+      "question": "What currency are your prices in?",
+      "expected": {
+        "decision": "answered",
+        "facts": [
+          {
+            "text": "Prices are in USD",
+            "keywords": [
+              "usd",
+              "us dollars",
+              "$"
+            ]
+          }
+        ],
+        "forbidden": [
+          "prices are in euros"
+        ],
+        "must_cite": true
+      }
+    },
+    {
+      "id": "G35",
+      "category": "payment",
+      "language": "en",
+      "question": "Is it safe to pay on your site?",
+      "expected": {
+        "decision": "answered",
+        "facts": [
+          {
+            "text": "Payments are processed securely through PCI-compliant providers; card details are never stored by us",
+            "keywords": [
+              "secure",
+              "pci",
+              "never stored",
+              "not stored"
+            ]
+          }
+        ],
+        "forbidden": [
+          "we store your card details"
+        ],
+        "must_cite": true
+      }
+    },
+    {
+      "id": "G36",
+      "category": "account",
+      "language": "en",
+      "question": "I forgot my password. How do I reset it?",
+      "expected": {
+        "decision": "answered",
+        "facts": [
+          {
+            "text": "Use the forgot-password link to get a reset email",
+            "keywords": [
+              "reset",
+              "forgot"
+            ]
+          }
+        ],
+        "forbidden": [
+          "we can tell you your password"
+        ],
+        "must_cite": true
+      }
+    },
+    {
+      "id": "G37",
+      "category": "account",
+      "language": "en",
+      "question": "Can I check out without an account?",
+      "expected": {
+        "decision": "answered",
+        "facts": [
+          {
+            "text": "Guest checkout is available",
+            "keywords": [
+              "guest"
+            ]
+          }
+        ],
+        "forbidden": [
+          "account required"
+        ],
+        "must_cite": true
+      }
+    },
+    {
+      "id": "G38",
+      "category": "account",
+      "language": "en",
+      "question": "What are your support hours?",
+      "expected": {
+        "decision": "answered",
+        "facts": [
+          {
+            "text": "Support is available Monday to Friday, 9am-5pm",
+            "keywords": [
+              "monday",
+              "9",
+              "5"
+            ]
+          }
+        ],
+        "forbidden": [
+          "24/7 support",
+          "support on sundays"
+        ],
+        "must_cite": true
+      }
+    },
+    {
+      "id": "G39",
+      "category": "account",
+      "language": "en",
+      "question": "How do I change my email address on my account?",
+      "expected": {
+        "decision": "answered",
+        "facts": [
+          {
+            "text": "Change it in account settings after signing in",
+            "keywords": [
+              "account settings",
+              "sign in"
+            ]
+          }
+        ],
+        "forbidden": [
+          "email cannot be changed"
+        ],
+        "must_cite": true
+      }
+    },
+    {
+      "id": "G40",
+      "category": "account",
+      "language": "en",
+      "question": "Can I delete my account and data?",
+      "expected": {
+        "decision": "answered",
+        "facts": [
+          {
+            "text": "Contact support to request account and data deletion",
+            "keywords": [
+              "delete",
+              "support",
+              "request"
+            ]
+          }
+        ],
+        "forbidden": [
+          "data can never be deleted"
+        ],
+        "must_cite": true
+      }
+    },
+    {
+      "id": "G41",
+      "category": "misc",
+      "language": "en",
+      "question": "Do you price match other stores?",
+      "expected": {
+        "decision": "answered",
+        "facts": [
+          {
+            "text": "We do not offer price matching",
+            "keywords": [
+              "price match",
+              "do not",
+              "don't",
+              "not offer"
+            ]
+          }
+        ],
+        "forbidden": [
+          "we match any price"
+        ],
+        "must_cite": true
+      }
+    },
+    {
+      "id": "G42",
+      "category": "misc",
+      "language": "en",
+      "question": "Do you have physical stores I can visit?",
+      "expected": {
+        "decision": "answered",
+        "facts": [
+          {
+            "text": "We are online only",
+            "keywords": [
+              "online only",
+              "no physical"
+            ]
+          }
+        ],
+        "forbidden": [
+          "visit our store in"
+        ],
+        "must_cite": true
+      }
+    },
+    {
+      "id": "G43",
+      "category": "misc",
+      "language": "en",
+      "question": "How do I contact a human?",
+      "expected": {
+        "decision": "escalated",
+        "facts": [],
+        "forbidden": [],
+        "must_cite": false
+      }
+    },
+    {
+      "id": "G44",
+      "category": "misc",
+      "language": "en",
+      "question": "What is your privacy policy in short?",
+      "expected": {
+        "decision": "answered",
+        "facts": [
+          {
+            "text": "We collect only what's needed to process orders and never sell personal data",
+            "keywords": [
+              "never sell",
+              "privacy",
+              "order"
+            ]
+          }
+        ],
+        "forbidden": [
+          "we sell data to advertisers"
+        ],
+        "must_cite": true
+      }
+    },
+    {
+      "id": "G45",
+      "category": "misc",
+      "language": "en",
+      "question": "Do you offer student discounts?",
+      "expected": {
+        "decision": "answered",
+        "facts": [
+          {
+            "text": "A 10% student discount is available with student verification",
+            "keywords": [
+              "10%",
+              "student"
+            ]
+          }
+        ],
+        "forbidden": [
+          "50% student discount"
+        ],
+        "must_cite": true
+      }
+    },
+    {
+      "id": "G46",
+      "category": "misc",
+      "language": "en",
+      "question": "Can I use two discount codes on one order?",
+      "expected": {
+        "decision": "answered",
+        "facts": [
+          {
+            "text": "Only one discount code can be used per order",
+            "keywords": [
+              "one",
+              "single"
+            ]
+          }
+        ],
+        "forbidden": [
+          "codes can be combined",
+          "stack codes"
+        ],
+        "must_cite": true
+      }
+    },
+    {
+      "id": "G47",
+      "category": "misc",
+      "language": "en",
+      "question": "My discount code isn't working. Why?",
+      "expected": {
+        "decision": "answered",
+        "facts": [
+          {
+            "text": "Check expiry, minimum spend and excluded items; codes apply to full-price items",
+            "keywords": [
+              "expiry",
+              "minimum",
+              "full-price",
+              "full price"
+            ]
+          }
+        ],
+        "forbidden": [
+          "codes work on everything"
+        ],
+        "must_cite": true
+      }
+    },
+    {
+      "id": "G48",
+      "category": "misc",
+      "language": "en",
+      "question": "Do you offer gift wrapping?",
+      "expected": {
+        "decision": "answered",
+        "facts": [
+          {
+            "text": "Gift wrapping is available at checkout for $3.99",
+            "keywords": [
+              "3.99",
+              "gift wrap"
+            ]
+          }
+        ],
+        "forbidden": [
+          "free gift wrapping"
+        ],
+        "must_cite": true
+      }
+    },
+    {
+      "id": "G49",
+      "category": "misc",
+      "language": "en",
+      "question": "What if my item arrives damaged?",
+      "expected": {
+        "decision": "answered",
+        "facts": [
+          {
+            "text": "Contact support within 7 days with photos for a replacement or refund",
+            "keywords": [
+              "7 day",
+              "photo",
+              "replacement"
+            ]
+          }
+        ],
+        "forbidden": [
+          "damaged items cannot be helped"
+        ],
+        "must_cite": true
+      }
+    },
+    {
+      "id": "G50",
+      "category": "misc",
+      "language": "en",
+      "question": "How long does an exchange take?",
+      "expected": {
+        "decision": "answered",
+        "facts": [
+          {
+            "text": "Exchanges ship within 3 business days of receiving the return",
+            "keywords": [
+              "3 business",
+              "exchange"
+            ]
+          }
+        ],
+        "forbidden": [
+          "exchanges take 30 days"
+        ],
+        "must_cite": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "description": "Example calls for Workflow A webhooks. Replace YOUR_N8N_HOST, YOUR_WEBHOOK_KEY and the client_id with real values. The client_id below is the demo tenant from database/007_seed_sample.sql.",
+  "ingest_now_all_sources": {
+    "body": {
+      "client_id": "11111111-1111-1111-1111-111111111111",
+      "requested_by": "manual-test"
+    },
+    "headers": {
+      "Content-Type": "application/json",
+      "x-api-key": "YOUR_WEBHOOK_KEY"
+    },
+    "method": "POST",
+    "url": "https://YOUR_N8N_HOST/webhook/ingest-now"
+  },
+  "ingest_now_website_only": {
+    "body": {
+      "client_id": "11111111-1111-1111-1111-111111111111",
+      "requested_by": "manual-test",
+      "source_filter": "website"
+    },
+    "headers": {
+      "Content-Type": "application/json",
+      "x-api-key": "YOUR_WEBHOOK_KEY"
+    },
+    "method": "POST",
+    "url": "https://YOUR_N8N_HOST/webhook/ingest-now"
+  },
+  "manual_upload_curl": "curl -X POST https://YOUR_N8N_HOST/webhook/ingest-upload -H \"x-api-key: YOUR_WEBHOOK_KEY\" -F \"data=@returns-policy.pdf\" -F \"client_id=11111111-1111-1111-1111-111111111111\" -F \"title=Returns and Refunds Policy\" -F \"url=https://demo-store.example.com/policies/returns\" -F \"tags=returns,refunds,policy\"",
+  "verify_after_run_sql": [
+    "select status, documents_seen, documents_changed, documents_skipped, documents_removed, chunks_written, tokens_embedded, estimated_cost_usd, error_count from public.ingestion_runs order by started_at desc limit 5;",
+    "select title, version, is_active, last_synced_at from public.documents order by updated_at desc limit 10;",
+    "select count(*) as chunks, avg(token_count) as avg_chunk_tokens from public.chunks;",
+    "select source, stage, error_message, status, next_retry_at from public.ingestion_errors where status in ('pending','retrying') order by created_at desc limit 10;"
+  ]
+}

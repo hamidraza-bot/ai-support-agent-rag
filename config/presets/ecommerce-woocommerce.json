@@ -1,0 +1,43 @@
+{
+  "_preset": "E-commerce on WooCommerce with Freshdesk. Merge over client-config.json defaults.",
+  "tone": "friendly",
+  "sources": {
+    "website": {
+      "enabled": true,
+      "sitemap_url": "https://www.YOURSTORE.com/sitemap.xml",
+      "max_pages": 500,
+      "exclude_patterns": [
+        "/cart",
+        "/checkout",
+        "/my-account"
+      ]
+    },
+    "google_drive": {
+      "enabled": true,
+      "folder_id": "REPLACE_WITH_DRIVE_FOLDER_ID"
+    }
+  },
+  "commerce": {
+    "provider": "woocommerce",
+    "woocommerce_url": "https://www.YOURSTORE.com"
+  },
+  "helpdesk": {
+    "provider": "freshdesk",
+    "freshdesk_domain": "YOURSTORE.freshdesk.com"
+  },
+  "return_policy": {
+    "window_days": 14,
+    "excluded_categories": [
+      "final_sale",
+      "hygiene",
+      "gift_card",
+      "digital"
+    ],
+    "refund_method": "original_payment_method",
+    "restocking_fee_percent": 0
+  },
+  "escalation": {
+    "refund_limit": 75,
+    "repeat_limit": 3
+  }
+}

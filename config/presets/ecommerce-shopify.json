@@ -1,0 +1,63 @@
+{
+  "_preset": "E-commerce on Shopify with Zendesk. Merge over client-config.json defaults.",
+  "tone": "friendly",
+  "allowed_topics": [
+    "products",
+    "orders",
+    "shipping",
+    "returns",
+    "refunds",
+    "billing",
+    "account help",
+    "discount codes"
+  ],
+  "sources": {
+    "google_drive": {
+      "enabled": true,
+      "folder_id": "REPLACE_WITH_DRIVE_FOLDER_ID"
+    },
+    "website": {
+      "enabled": true,
+      "sitemap_url": "https://www.YOURSTORE.com/sitemap.xml",
+      "max_pages": 500,
+      "exclude_patterns": [
+        "/cart",
+        "/checkout",
+        "/account",
+        "/apps/"
+      ]
+    },
+    "help_center": {
+      "enabled": true,
+      "provider": "shopify",
+      "shopify_store": "YOURSTORE.myshopify.com"
+    }
+  },
+  "commerce": {
+    "provider": "shopify",
+    "shopify_store": "YOURSTORE.myshopify.com"
+  },
+  "helpdesk": {
+    "provider": "zendesk",
+    "zendesk_subdomain": "YOURSTORE"
+  },
+  "return_policy": {
+    "window_days": 30,
+    "excluded_categories": [
+      "final_sale",
+      "hygiene",
+      "gift_card",
+      "digital"
+    ],
+    "refund_method": "original_payment_method",
+    "restocking_fee_percent": 0
+  },
+  "escalation": {
+    "refund_limit": 100,
+    "repeat_limit": 3
+  },
+  "widget": {
+    "greeting": "Hi! Ask us anything about your order, shipping or returns.",
+    "launcher_label": "Chat with us"
+  }
+}

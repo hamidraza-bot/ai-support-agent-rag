@@ -1,0 +1,79 @@
+{
+  "_preset": "SaaS company with HubSpot Service Hub. No order lookup; billing and technical intents dominate.",
+  "tone": "professional",
+  "allowed_topics": [
+    "account help",
+    "billing",
+    "subscriptions",
+    "features",
+    "integrations",
+    "technical issues",
+    "onboarding"
+  ],
+  "forbidden_topics": [
+    "legal advice",
+    "medical advice",
+    "competitor pricing",
+    "custom contract negotiation"
+  ],
+  "sources": {
+    "notion": {
+      "enabled": true
+    },
+    "help_center": {
+      "enabled": true,
+      "provider": "zendesk",
+      "zendesk_subdomain": "YOURCOMPANY"
+    },
+    "website": {
+      "enabled": true,
+      "sitemap_url": "https://www.YOURCOMPANY.com/sitemap.xml",
+      "max_pages": 300,
+      "exclude_patterns": [
+        "/login",
+        "/signup"
+      ]
+    }
+  },
+  "commerce": {
+    "provider": "none"
+  },
+  "helpdesk": {
+    "provider": "hubspot",
+    "hubspot_pipeline": "support"
+  },
+  "escalation": {
+    "refund_limit": 200,
+    "repeat_limit": 2,
+    "low_intent_confidence": 0.6
+  },
+  "retrieval": {
+    "min_relevance": 0.4
+  },
+  "widget": {
+    "greeting": "Hi! Questions about your account, billing or features? Ask away.",
+    "launcher_label": "Support"
+  },
+  "business_hours": {
+    "mon": {
+      "open": "08:00",
+      "close": "18:00"
+    },
+    "tue": {
+      "open": "08:00",
+      "close": "18:00"
+    },
+    "wed": {
+      "open": "08:00",
+      "close": "18:00"
+    },
+    "thu": {
+      "open": "08:00",
+      "close": "18:00"
+    },
+    "fri": {
+      "open": "08:00",
+      "close": "18:00"
+    }
+  }
+}

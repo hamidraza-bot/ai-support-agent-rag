@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo Store — Support Widget Demo</title>
+<link rel="stylesheet" href="support-widget.css">
+<style>
+  body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; margin: 0; color: #16202a; background: #f7f9fb; }
+  .hero { max-width: 760px; margin: 0 auto; padding: 56px 22px 30px; }
+  .hero h1 { font-size: 34px; margin: 0 0 10px; }
+  .hero p { font-size: 16px; line-height: 1.6; color: #43536a; }
+  .badge { display: inline-block; background: #fef3c7; color: #92400e; border: 1px solid #fcd34d;
+           border-radius: 999px; padding: 4px 12px; font-size: 12.5px; font-weight: 700; margin-bottom: 16px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-top: 26px; }
+  .card { background: #fff; border: 1px solid #e3e9ee; border-radius: 14px; padding: 16px; }
+  .card h3 { margin: 0 0 6px; font-size: 15px; }
+  .card p { font-size: 13.5px; margin: 0; }
+  .try { background: #0f766e; color: #fff; border-radius: 14px; padding: 18px; margin-top: 26px; }
+  .try h3 { margin: 0 0 8px; }
+  .try li { margin: 4px 0; font-size: 14px; }
+</style>
+</head>
+<body>
+  <main class="hero">
+    <span class="badge">DEMO — mock backend, no live data</span>
+    <h1>Demo Store</h1>
+    <p>This page previews the AI Customer Support Agent chat widget exactly as a customer sees it.
+       The widget runs against a built-in mock responder (no server, no real orders) so you can
+       evaluate the experience before connecting Workflow B.</p>
+    <div class="cards">
+      <div class="card"><h3>Cited answers</h3><p>Every factual reply carries [n] citations with a Sources list.</p></div>
+      <div class="card"><h3>Verified order lookup</h3><p>Order details only after order number + checkout email match.</p></div>
+      <div class="card"><h3>Human handoff</h3><p>One tap escalates with a ticket reference and full context.</p></div>
+    </div>
+    <div class="try">
+      <h3>Try these in the chat (bottom-right):</h3>
+      <ul>
+        <li>"Where is my order?" → then "order 1042, demo@example.com"</li>
+        <li>"What is your return policy?"</li>
+        <li>"I want to talk to a human" → then rate the chat with stars</li>
+      </ul>
+    </div>
+  </main>
+
+  <script>
+    window.SupportAgentConfig = {
+      mock: true,
+      clientId: 'demo-store',
+      companyName: 'Demo Store',
+      primaryColor: '#0f766e',
+      greeting: 'Hi! Ask us anything about your order, shipping or returns.',
+      launcherLabel: 'Chat with us',
+      suggestedQuestions: ['Where is my order?', 'What is your return policy?', 'Talk to a human'],
+      showSources: true,
+      csatEnabled: true,
+      privacyUrl: 'https://example.com/privacy'
+    };
+  </script>
+  <script src="support-widget.js"></script>
+</body>
+</html>

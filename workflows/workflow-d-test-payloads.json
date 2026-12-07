@@ -1,0 +1,32 @@
+{
+  "description": "Manual analytics runs for Workflow D. Scheduled daily/weekly reports need no calls.",
+  "run_last_7_days": {
+    "method": "POST",
+    "url": "https://YOUR_N8N_HOST/webhook/analytics/run",
+    "headers": {
+      "Content-Type": "application/json",
+      "x-api-key": "YOUR_WEBHOOK_KEY"
+    },
+    "body": {
+      "client_id": "11111111-1111-1111-1111-111111111111",
+      "period_days": 7,
+      "requested_by": "manual-test"
+    }
+  },
+  "run_explicit_range": {
+    "method": "POST",
+    "url": "https://YOUR_N8N_HOST/webhook/analytics/run",
+    "headers": {
+      "Content-Type": "application/json",
+      "x-api-key": "YOUR_WEBHOOK_KEY"
+    },
+    "body": {
+      "client_id": "11111111-1111-1111-1111-111111111111",
+      "period_start": "2026-11-01",
+      "period_end": "2026-11-30"
+    }
+  },
+  "verify_sql": [
+    "select report_type, period_start, period_end, metrics->>'conversations' as conversations, metrics->>'deflection_rate' as deflection, metrics->>'avg_csat' as csat, jsonb_array_length(alerts) as alerts from public.reports order by created_at desc limit 5;"
+  ]
+}

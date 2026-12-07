@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Support Agent — Admin Dashboard</title>
+<style>
+  :root { --bg:#0b1220; --card:#121c30; --line:#22304d; --text:#e7edf7; --muted:#93a3bd; --accent:#2dd4bf; --warn:#fbbf24; --bad:#f87171; --good:#34d399; }
+  * { box-sizing:border-box; } body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); }
+  header { padding:18px 22px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+  header h1 { font-size:19px; margin:0; } .badge { font-size:12px; padding:3px 9px; border-radius:99px; border:1px solid var(--line); color:var(--muted); }
+  .badge.live { color:var(--good); border-color:var(--good); } .badge.mock { color:var(--warn); border-color:var(--warn); }
+  main { padding:20px 22px; max-width:1180px; margin:0 auto; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px; margin-bottom:20px; }
+  .kpi { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; }
+  .kpi .label { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.06em; }
+  .kpi .value { font-size:28px; font-weight:700; margin-top:6px; } .kpi .sub { color:var(--muted); font-size:12px; margin-top:4px; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; margin-bottom:20px; }
+  section h2 { font-size:16px; margin:0 0 12px; } section h2 small { color:var(--muted); font-weight:400; }
+  table { width:100%; border-collapse:collapse; font-size:14px; } th,td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.05em; }
+  .pill { font-size:11px; padding:2px 8px; border-radius:99px; border:1px solid var(--line); }
+  .pill.answered { color:var(--good); } .pill.escalated { color:var(--warn); } .pill.fallback { color:var(--bad); }
+  button { background:var(--accent); color:#06231f; border:0; border-radius:9px; padding:7px 14px; font-weight:600; cursor:pointer; font-size:13px; }
+  button.ghost { background:transparent; color:var(--text); border:1px solid var(--line); }
+  button.danger { background:transparent; color:var(--bad); border:1px solid var(--bad); }
+  button:disabled { opacity:.5; cursor:default; }
+  .gap { border:1px solid var(--line); border-radius:12px; padding:14px; margin-bottom:12px; }
+  .gap h3 { margin:0 0 6px; font-size:15px; } .gap .meta { color:var(--muted); font-size:12px; margin-bottom:8px; }
+  .gap textarea { width:100%; min-height:110px; background:#0d1626; color:var(--text); border:1px solid var(--line); border-radius:9px; padding:10px; font-family:ui-monospace,monospace; font-size:13px; }
+  .verify { color:var(--warn); font-size:12px; margin:8px 0; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+  .notice { padding:10px 14px; border-radius:10px; border:1px solid var(--line); margin-bottom:16px; font-size:14px; display:none; }
+  .notice.ok { border-color:var(--good); color:var(--good); } .notice.err { border-color:var(--bad); color:var(--bad); }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:20px; } @media (max-width:800px){ .two{grid-template-columns:1fr;} }
+  .bar { height:8px; background:#0d1626; border-radius:99px; overflow:hidden; } .bar i { display:block; height:100%; background:var(--accent); }
+  footer { color:var(--muted); font-size:12px; padding:0 22px 22px; max-width:1180px; margin:0 auto; }
+</style>
+</head>
+<body>
+<header>
+  <h1>AI Support Agent — Admin Dashboard</h1>
+  <span id="modeBadge" class="badge mock">Demo data</span>
+</header>
+<main>
+  <div id="notice" class="notice" role="status"></div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <section>
+    <h2>Knowledge-gap review queue <small>— approve a draft to publish it to the knowledge base instantly (Workflow C)</small></h2>
+    <div id="gaps"></div>
+  </section>
+
+  <div class="two">
+    <section>
+      <h2>Top intents <small>(last 7 days)</small></h2>
+      <div id="intents"></div>
+    </section>
+    <section>
+      <h2>Escalation reasons <small>(last 7 days)</small></h2>
+      <div id="reasons"></div>
+    </section>
+  </div>
+
+  <section>
+    <h2>Recent conversations</h2>
+    <table>
+      <thead><tr><th>Started</th><th>Channel</th><th>Intent</th><th>Decision</th><th>CSAT</th><th>Messages</th></tr></thead>
+      <tbody id="conversations"></tbody>
+    </table>
+  </section>
+</main>
+<footer>Premium add-on · Connect live data by setting <code>window.DASHBOARD_CONFIG</code> (Supabase URL + anon key + client ID + Workflow C base URL). Demo mode uses built-in sample data.</footer>
+
+<script>
+'use strict';
+/* ---------- Pure helpers (unit-tested) ---------- */
+function formatKpis(metrics, perf) {
+  const m = metrics || {}, p = perf || {};
+  const deflected = Number(m.deflected || 0), escalated = Number(m.escalated || 0);
+  const total = deflected + escalated;
+  const deflection = total ? deflected / total : 0;
+  return [
+    { label: 'Conversations (7d)', value: String(m.conversations ?? 0), sub: `${m.resolved ?? 0} resolved` },
+    { label: 'Deflection rate', value: Math.round(deflection * 100) + '%', sub: `${deflected} deflected · ${escalated} escalated` },
+    { label: 'CSAT', value: m.csat_avg != null ? Number(m.csat_avg).toFixed(1) + ' / 5' : '—', sub: `${m.csat_count ?? 0} ratings` },
+    { label: 'p95 latency', value: p.p95_latency_ms != null ? (Number(p.p95_latency_ms) / 1000).toFixed(1) + 's' : '—', sub: `avg ${p.avg_latency_ms != null ? Math.round(p.avg_latency_ms) + 'ms' : '—'}` },
+    { label: 'Cost / conversation', value: p.cost_per_conversation != null ? '$' + Number(p.cost_per_conversation).toFixed(3) : '—', sub: `$${Number(p.total_cost || 0).toFixed(2)} total` },
+    { label: 'Fallback rate', value: p.fallback_rate != null ? (Number(p.fallback_rate) * 100).toFixed(1) + '%' : '—', sub: `${p.fallbacks ?? 0} fallbacks` }
+  ];
+}
+function buildReviewAction(baseUrl, gap, action) {
+  // Mirrors Workflow C signed-link contract: GET /kb-review/approve|reject?gap_id&token
+  const url = `${String(baseUrl || '').replace(/\/$/, '')}/kb-review/${action}?gap_id=${encodeURIComponent(gap.id)}&token=${encodeURIComponent(gap.review_token || '')}`;
+  return { method: 'GET', url };
+}
+function verifyMarkers(draft) {
+  return (String(draft || '').match(/\[VERIFY:[^\]]+\]/g) || []);
+}
+function esc(s) {
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { formatKpis, buildReviewAction, verifyMarkers, esc };
+}
+
+/* ---------- Demo data ---------- */
+const DEMO = {
+  metrics: { conversations: 412, resolved: 356, deflected: 271, escalated: 141, csat_avg: 4.4, csat_count: 118 },
+  perf: { p95_latency_ms: 6200, avg_latency_ms: 3400, cost_per_conversation: 0.061, total_cost: 25.14, fallback_rate: 0.008, fallbacks: 3 },
+  gaps: [
+    { id: 'gap-1', draft_title: 'Do you offer gift wrapping?', occurrence_count: 14, draft_confidence: 0.82,
+      drafted_faq: '## Gift wrapping\n\nGift wrapping is available at checkout for $3.99. [VERIFY: confirm price still current]',
+      review_token: 'demo-token-1' },
+    { id: 'gap-2', draft_title: 'Can I change my delivery address?', occurrence_count: 9, draft_confidence: 0.91,
+      drafted_faq: '## Changing your delivery address\n\nYou can change your delivery address within 2 hours of ordering from your account order page.',
+      review_token: 'demo-token-2' }
+  ],
+  intents: [ { intent: 'order_status', n: 132 }, { intent: 'faq', n: 98 }, { intent: 'refund_return', n: 61 }, { intent: 'product_question', n: 44 } ],
+  reasons: [ { reason: 'human_requested', n: 38 }, { reason: 'no_relevant_context', n: 27 }, { reason: 'negative_sentiment', n: 19 } ],
+  conversations: [
+    { started_at: '2026-12-08 09:12', channel: 'web_widget', last_intent: 'order_status', decision: 'answered', csat_score: 5, message_count: 4 },
+    { started_at: '2026-12-08 08:47', channel: 'whatsapp', last_intent: 'refund_return', decision: 'escalated', csat_score: null, message_count: 6 },
+    { started_at: '2026-12-08 08:20', channel: 'web_widget', last_intent: 'faq', decision: 'answered', csat_score: 4, message_count: 2 }
+  ]
+};
+
+/* ---------- Rendering ---------- */
+const cfg = (typeof window !== 'undefined' && window.DASHBOARD_CONFIG) || null;
+function notice(text, ok) {
+  const el = document.getElementById('notice');
+  el.textContent = text; el.className = 'notice ' + (ok ? 'ok' : 'err'); el.style.display = 'block';
+}
+function renderKpis(data) {
+  document.getElementById('kpis').innerHTML = formatKpis(data.metrics, data.perf).map(k =>
+    `<div class="kpi"><div class="label">${esc(k.label)}</div><div class="value">${esc(k.value)}</div><div class="sub">${esc(k.sub)}</div></div>`).join('');
+}
+function renderBars(elId, rows, key) {
+  const max = Math.max(1, ...rows.map(r => r.n));
+  document.getElementById(elId).innerHTML = rows.map(r =>
+    `<div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px"><span>${esc(r[key])}</span><span>${r.n}</span></div><div class="bar"><i style="width:${Math.round(r.n / max * 100)}%"></i></div></div>`).join('');
+}
+function renderGaps(gaps) {
+  const wrap = document.getElementById('gaps');
+  if (!gaps.length) { wrap.innerHTML = '<p style="color:var(--muted)">No drafted gaps waiting. Workflow C will add new ones daily.</p>'; return; }
+  wrap.innerHTML = gaps.map((g, i) => {
+    const markers = verifyMarkers(g.drafted_faq);
+    return `<div class="gap" data-gap="${esc(g.id)}">
+      <h3>${esc(g.draft_title || 'Untitled draft')}</h3>
+      <div class="meta">Asked ${g.occurrence_count}× · draft confidence ${Math.round((g.draft_confidence || 0) * 100)}%</div>
+      <textarea id="draft-${i}" aria-label="Draft FAQ">${esc(g.drafted_faq || '')}</textarea>
+      ${markers.length ? `<div class="verify">Needs verification before approval: ${markers.map(esc).join(' ')}</div>` : ''}
+      <div class="row">
+        <button data-action="approve" data-idx="${i}">Approve &amp; publish</button>
+        <button class="danger" data-action="reject" data-idx="${i}">Reject</button>
+        <button class="ghost" data-action="save" data-idx="${i}">Save edits</button>
+      </div></div>`;
+  }).join('');
+  wrap.querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => handleReview(gaps[Number(btn.dataset.idx)], btn.dataset.action, btn)));
+}
+function renderConversations(rows) {
+  document.getElementById('conversations').innerHTML = rows.map(c =>
+    `<tr><td>${esc(c.started_at)}</td><td>${esc(c.channel)}</td><td>${esc(c.last_intent || '—')}</td>
+     <td><span class="pill ${esc(c.decision || '')}">${esc(c.decision || '—')}</span></td>
+     <td>${c.csat_score != null ? esc(c.csat_score) + ' / 5' : '—'}</td><td>${esc(c.message_count ?? '—')}</td></tr>`).join('');
+}
+async function handleReview(gap, action, btn) {
+  btn.disabled = true;
+  try {
+    if (action === 'save') {
+      if (!cfg) { notice('Demo mode: edits are kept in this tab only. Connect live data to persist.', true); return; }
+      await supabasePatch('unanswered_questions', gap.id, { drafted_faq: document.querySelector(`[data-gap="${gap.id}"] textarea`).value });
+      notice('Draft saved. Approve when ready.', true); return;
+    }
+    if (!cfg) { notice(`Demo mode: would call Workflow C ${action} for "${gap.draft_title}".`, true); return; }
+    const req = buildReviewAction(cfg.workflowCBaseUrl, gap, action);
+    const res = await fetch(req.url, { method: req.method });
+    if (!res.ok) throw new Error('Workflow C responded ' + res.status);
+    notice(action === 'approve' ? 'Published to the knowledge base. The agent will use it immediately.' : 'Draft rejected.', true);
+    document.querySelector(`[data-gap="${gap.id}"]`)?.remove();
+  } catch (e) {
+    notice('Action failed: ' + e.message, false);
+  } finally { btn.disabled = false; }
+}
+
+/* ---------- Live data (Supabase REST) ---------- */
+async function supabaseGet(path) {
+  const res = await fetch(`${cfg.supabaseUrl}/rest/v1/${path}`, {
+    headers: { apikey: cfg.supabaseAnonKey, Authorization: `Bearer ${cfg.supabaseAnonKey}` }
+  });
+  if (!res.ok) throw new Error('Supabase ' + res.status);
+  return res.json();
+}
+async function supabasePatch(table, id, body) {
+  const res = await fetch(`${cfg.supabaseUrl}/rest/v1/${table}?id=eq.${id}`, {
+    method: 'PATCH',
+    headers: { apikey: cfg.supabaseAnonKey, Authorization: `Bearer ${cfg.supabaseAnonKey}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+    body: JSON.stringify(body)
+  });
+  if (!res.ok) throw new Error('Supabase ' + res.status);
+}
+async function loadLive() {
+  const cid = cfg.clientId;
+  const [daily, perf, gaps, intents, reasons, convs] = await Promise.all([
+    supabaseGet(`v_daily_metrics?client_id=eq.${cid}&order=day.desc&limit=7`),
+    supabaseGet(`v_message_performance?client_id=eq.${cid}&order=day.desc&limit=7`),
+    supabaseGet(`unanswered_questions?client_id=eq.${cid}&kb_status=eq.drafted&order=occurrence_count.desc&limit=20`),
+    supabaseGet(`v_top_intents?client_id=eq.${cid}&order=day.desc&limit=30`),
+    supabaseGet(`v_escalation_reasons?client_id=eq.${cid}&order=day.desc&limit=30`),
+    supabaseGet(`conversations?client_id=eq.${cid}&order=started_at.desc&limit=15`)
+  ]);
+  const sum = (rows, k) => rows.reduce((a, r) => a + Number(r[k] || 0), 0);
+  const metrics = {
+    conversations: sum(daily, 'conversations'), resolved: sum(daily, 'resolved_conversations'),
+    deflected: sum(daily, 'deflected_conversations'), escalated: sum(daily, 'escalated_conversations'),
+    csat_avg: daily.find(r => r.avg_csat != null)?.avg_csat, csat_count: sum(daily, 'csat_responses')
+  };
+  const p0 = perf[0] || {};
+  const perfAgg = { p95_latency_ms: p0.p95_latency_ms, avg_latency_ms: p0.avg_latency_ms, total_cost: sum(perf, 'total_cost_usd'), fallbacks: sum(perf, 'fallbacks') };
+  perfAgg.cost_per_conversation = metrics.conversations ? perfAgg.total_cost / metrics.conversations : 0;
+  const group = (rows, key, countKey) => {
+    const m = {}; rows.forEach(r => { m[r[key]] = (m[r[key]] || 0) + Number(r[countKey] || r.n || 0); });
+    return Object.entries(m).map(([k, n]) => ({ [key]: k, n })).sort((a, b) => b.n - a.n).slice(0, 6);
+  };
+  return { metrics, perf: perfAgg, gaps, intents: group(intents, 'intent', 'messages'), reasons: group(reasons, 'reason', 'escalations'), conversations: convs };
+}
+
+async function init() {
+  const badge = document.getElementById('modeBadge');
+  let data = DEMO;
+  if (cfg && cfg.supabaseUrl) {
+    try { data = await loadLive(); badge.textContent = 'Live data'; badge.className = 'badge live'; }
+    catch (e) { notice('Live data failed (' + e.message + ') — showing demo data.', false); }
+  }
+  renderKpis(data);
+  renderGaps(data.gaps || []);
+  renderBars('intents', data.intents || [], 'intent');
+  renderBars('reasons', data.reasons || [], 'reason');
+  renderConversations(data.conversations || []);
+}
+if (typeof document !== 'undefined') init();
+</script>
+</body>
+</html>
