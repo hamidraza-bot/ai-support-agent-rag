@@ -60,6 +60,7 @@ Full design rationale, latency budget and failure modes: [`docs/architecture.md`
 | `addons/` | Premium add-ons: admin dashboard, voice channel (Twilio), streaming SSE proxy, WhatsApp media understanding, semantic answer cache, embedding-based gap clustering, proactive order notifications. |
 | `docs/` | Architecture, security/privacy/GDPR-CCPA pack, privacy-notice template, cost & performance model, premium add-on catalog, setup guide. |
 | `cost/` | Cost calculator: ≈ **$0.015/message, ~$0.06/conversation** LLM cost; platform comparison to 10,000 conversations/month. |
+| `sales/` | Client-delivery kit: pricing tiers, one-pager, demo script, proposal template, objection handling, onboarding checklist, outreach templates, launch post. |
 
 ## Quickstart
 
