@@ -30,3 +30,11 @@ Building for e-commerce or SaaS and drowning in "where is my order" tickets? My 
 ---
 
 *Numbers check (verified at build): 344 nodes = 109+133+58+44; 104 cases = 50 golden + 54 adversarial; $0.06/conversation from the cost model. Attach: repo link preview or the widget demo screenshot.*
+
+---
+
+## Published version (2026-12-08)
+
+**Post:** https://www.linkedin.com/feed/update/urn:li:activity:7535817956144914432/ (public; 3 images attached; GitHub link displays as https://lnkd.in/dEduicgc)
+
+Final caption as published (SEO version with 15 hashtags) is the text beginning "I built an AI Customer Support Agent that cannot hallucinate your policies." — full text in the post. Verified on the post page: all 3 images visible in order, caption exact, repo link clickable.
